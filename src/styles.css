@@ -1,0 +1,73 @@
+:host {
+  all: initial;
+}
+
+.ad-alert-parent {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: auto;
+  max-width: min(90vw, 1100px);
+  min-width: 260px;
+  min-height: 160px;
+  pointer-events: auto;
+  z-index: 9999;
+}
+
+.ad-alert-card {
+  font-family: "Roboto", "Arial", sans-serif;
+  background: #f8b4b4;
+  color: #111;
+  border-radius: 28px;
+  padding: 18px 24px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  display: inline-block;
+  opacity: 0.7;
+  transition: opacity 0.6s ease-in-out;
+}
+
+.ad-alert-faded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ad-alert-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+}
+
+.ad-alert-list {
+  list-style: disc;
+  padding-left: 28px;
+  margin: 0 0 10px 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.ad-alert-list li + li {
+  margin-top: 6px;
+}
+
+.ad-alert-status {
+  font-size: 16px;
+  color: #222;
+  opacity: 0.9;
+}
+
+@media (max-width: 900px) {
+  .ad-alert-parent {
+    width: auto;
+    max-width: 95vw;
+  }
+  .ad-alert-card {
+    font-size: 16px;
+  }
+  .ad-alert-title {
+    font-size: 20px;
+  }
+  .ad-alert-list {
+    font-size: 18px;
+  }
+}
+

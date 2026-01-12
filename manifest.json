@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Ad Alert",
+  "description": "Identify YouTube sponsors in real-time.",
+  "version": "0.1.0",
+  "permissions": [
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/overlay.js",
+        "src/styles.css",
+        "src/utils.js"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Ad Alert"
+  }
+}
+
